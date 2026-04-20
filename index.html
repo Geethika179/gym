@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Fitness Gym</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#0f1115;
+  color:#fff;
+  scroll-behavior:smooth;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#151922;
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  padding:15px;
+  z-index:1000;
+  border-bottom:1px solid #2a2f3a;
+}
+
+nav a{
+  color:#ccc;
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:20px;
+  font-size:14px;
+}
+
+nav a:hover{
+  background:#c7a27a;
+  color:#000;
+}
+
+/* SECTIONS */
+section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:90px 20px;
+}
+
+/* HOME HERO */
+#home{
+  background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+    url("https://images.unsplash.com/photo-1554284126-aa88f22d8b74?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+/* OTHER SECTIONS */
+#about{background:#121621;}
+#services{background:#0f1115;}
+#plans{background:#121621;}
+#contact{background:#0f1115;}
+
+/* HEADINGS */
+h1{
+  font-size:3rem;
+  color:#c7a27a;
+  margin-bottom:10px;
+  animation:fadeUp 0.8s ease;
+}
+
+p{
+  max-width:700px;
+  opacity:0.85;
+  line-height:1.6;
+  margin-top:10px;
+  animation:fadeUp 1s ease;
+}
+
+/* CARDS SYSTEM FIXED */
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  margin-top:30px;
+  width:100%;
+  max-width:1000px;
+}
+
+.card{
+  background:#151922;
+  padding:22px;
+  width:280px;
+  border-radius:14px;
+  border:1px solid #2a2f3a;
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  text-align:left;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  border-color:#c7a27a;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:20px;
+  padding:12px 20px;
+  border:1px solid #c7a27a;
+  background:transparent;
+  color:#c7a27a;
+  border-radius:25px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#c7a27a;
+  color:#0f1115;
+  transform:scale(1.05);
+}
+
+/* POPUP */
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  z-index:1999;
+}
+
+.popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#151922;
+  padding:25px;
+  border-radius:12px;
+  display:none;
+  z-index:2000;
+  border:1px solid #c7a27a;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* RESPONSIVE FIX */
+@media(max-width:768px){
+  h1{font-size:2.2rem;}
+
+  .cards{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .card{
+    width:90%;
+  }
+
+  nav{
+    flex-wrap:wrap;
+    gap:10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#plans">Plans</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <h1>Elite Fitness Gym 💪</h1>
+  <p>Build strength, discipline, and a powerful lifestyle transformation.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h2>🆕 New User</h2>
+      <p>Start your fitness journey with expert guidance and personal training support.</p>
+      <a class="btn" href="#contact">Join Now</a>
+    </div>
+
+    <div class="card">
+      <h2>👤 Existing User</h2>
+      <p>Upgrade your training plans and unlock advanced fitness programs.</p>
+      <a class="btn" href="#plans">View Plans</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h1>About Us</h1>
+  <p>
+    We are not just a gym — we are a transformation center.
+    We help you build strength, confidence, discipline, and a healthier lifestyle.
+  </p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <h1>Services</h1>
+
+  <div class="cards">
+    <div class="card">🏋️ Strength Training <p>Build raw power & muscle.</p></div>
+    <div class="card">🔥 Fat Loss <p>Burn fat efficiently with science-based workouts.</p></div>
+    <div class="card">💪 Muscle Gain <p>Hypertrophy programs for fast growth.</p></div>
+    <div class="card">🥗 Diet Plans <p>Personalized nutrition guidance.</p></div>
+    <div class="card">🧘 Yoga <p>Improve flexibility & mental health.</p></div>
+    <div class="card">🧠 Coaching <p>1-on-1 expert transformation support.</p></div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <h1>Plans</h1>
+
+  <div class="cards">
+    <div class="card">Basic ₹999</div>
+    <div class="card">Pro ₹1999</div>
+    <div class="card">Elite ₹2999</div>
+  </div>
+
+  <button class="btn" onclick="openPopup()">Subscribe</button>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h1>Contact</h1>
+  <p>
+    📍 Fitness Street, New Delhi<br>
+    📧 elite@gym.com<br>
+    📞 +91 98765 43210
+  </p>
+
+  <button class="btn" onclick="openPopup()">Get Started</button>
+</section>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay"></div>
+<div class="popup" id="popup">
+  <h2>Request Sent 💪</h2>
+  <p>We will contact you soon.</p>
+  <button class="btn" onclick="closePopup()">Close</button>
+</div>
+
+<script>
+function openPopup(){
+  document.getElementById("popup").style.display="block";
+  document.getElementById("overlay").style.display="block";
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+  document.getElementById("overlay").style.display="none";
+}
+</script>
+
+</body>
+</html>
